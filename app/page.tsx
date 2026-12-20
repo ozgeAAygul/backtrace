@@ -1,4 +1,4 @@
-import { db } from "@/lib/db";
+
 import Link from "next/link";
 import {
   ArrowRight,
@@ -13,20 +13,43 @@ import { daysLabel, daysUntil } from "@/lib/exams";
 export const dynamic = "force-dynamic";
 
 export default async function Dashboard() {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const [courseCount, conversationCount, noteCount, misconceptions, exams] = await Promise.all([
-    db.course.count(),
-    db.conversation.count(),
-    db.note.count(),
-    db.misconception.findMany({ where: { status: "OPEN" }, take: 3, include: { topic: true } }),
-    db.exam.findMany({
-      where: { date: { gte: today } },
-      orderBy: { date: "asc" },
-      take: 3,
-      include: { course: true },
-    }),
-  ]);
+    const courseCount = 5;
+  const conversationCount = 24;
+  const noteCount = 12;
+
+  const misconceptions = [
+    {
+      id: "1",
+      topic: { title: "Object-Oriented Programming" },
+      description: "Review the difference between inheritance and composition.",
+    },
+    {
+      id: "2",
+      topic: { title: "Theory of Computation" },
+      description: "Revisit DFA and NFA equivalence.",
+    },
+  ];
+
+  const exams = [
+    {
+      id: "1",
+      title: "CENG211 Midterm",
+      date: new Date(Date.now() + 3 * 86400000),
+      course: { name: "Object-Oriented Programming" },
+    },
+    {
+      id: "2",
+      title: "CENG213 Final",
+      date: new Date(Date.now() + 7 * 86400000),
+      course: { name: "Theory of Computation" },
+    },
+    {
+      id: "3",
+      title: "MATH255 Final",
+      date: new Date(Date.now() + 10 * 86400000),
+      course: { name: "Differential Equations" },
+    },
+  ];
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
