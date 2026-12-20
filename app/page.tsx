@@ -59,9 +59,7 @@ export default async function Dashboard() {
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">{greeting} 👋</h1>
         <p className="text-ink-soft mt-1">
-          {conversationCount === 0
-            ? "Import your chats or start a session."
-            : `${conversationCount} chats · ${courseCount} courses`}
+  {conversationCount} chats · {courseCount} courses
         </p>
       </header>
 
